@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -25,32 +24,20 @@
   --border:#34394d;
 }
 
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
-
+*{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-
 body{
   font-family:'DM Sans',sans-serif;
   background:var(--bg);
   color:var(--white);
   line-height:1.7;
 }
-
 a{text-decoration:none;color:inherit}
 button,input{font:inherit}
 img{max-width:100%;display:block}
-
-.container{
-  width:min(1200px,92%);
-  margin:auto;
-}
+.container{width:min(1200px,92%);margin:auto}
 
 /* NAVIGATION */
-
 header{
   position:sticky;
   top:0;
@@ -59,7 +46,6 @@ header{
   backdrop-filter:blur(16px);
   border-bottom:1px solid rgba(255,255,255,.07);
 }
-
 nav{
   min-height:78px;
   display:flex;
@@ -67,29 +53,20 @@ nav{
   align-items:center;
   gap:25px;
 }
-
 .logo{
   font-size:1.8rem;
   font-weight:800;
   letter-spacing:-1.5px;
 }
-
 .logo span{color:var(--purple-light)}
-
-.nav-links{
-  display:flex;
-  gap:28px;
-}
-
+.nav-links{display:flex;gap:28px}
 .nav-links a{
   color:#c3c7d5;
   font-weight:700;
   font-size:.93rem;
   transition:.2s;
 }
-
 .nav-links a:hover{color:var(--purple-light)}
-
 .nav-cta{
   background:#29203f;
   color:var(--purple-light);
@@ -98,17 +75,16 @@ nav{
   font-weight:800;
   font-size:.9rem;
 }
-
 .menu-btn{
   display:none;
   background:none;
   border:0;
   color:white;
   font-size:1.6rem;
+  cursor:pointer;
 }
 
 /* HERO */
-
 .hero{
   margin:32px auto 60px;
   min-height:450px;
@@ -123,7 +99,6 @@ nav{
     url('my-photo.jpg') center/cover;
   border:1px solid var(--border);
 }
-
 .hero::after{
   content:"";
   position:absolute;
@@ -135,13 +110,7 @@ nav{
   right:-100px;
   top:-100px;
 }
-
-.hero-content{
-  position:relative;
-  z-index:2;
-  max-width:780px;
-}
-
+.hero-content{position:relative;z-index:2;max-width:780px}
 .hero-tag{
   display:inline-block;
   padding:8px 17px;
@@ -152,7 +121,6 @@ nav{
   font-size:.8rem;
   letter-spacing:1px;
 }
-
 .hero h1{
   font-family:'Playfair Display',serif;
   font-size:clamp(3rem,7vw,5.6rem);
@@ -160,15 +128,8 @@ nav{
   letter-spacing:-2px;
   margin:25px 0 18px;
 }
-
 .hero h1 span{color:var(--purple-light)}
-
-.hero p{
-  color:#c6cad8;
-  font-size:1.1rem;
-  max-width:650px;
-}
-
+.hero p{color:#c6cad8;font-size:1.1rem;max-width:650px}
 .hero-btn{
   display:inline-block;
   margin-top:30px;
@@ -179,20 +140,11 @@ nav{
   font-weight:800;
   transition:.25s;
 }
-
-.hero-btn:hover{
-  transform:translateY(-3px);
-  background:#956fff;
-}
+.hero-btn:hover{transform:translateY(-3px);background:#956fff}
 
 /* GENERAL SECTIONS */
-
 section{scroll-margin-top:100px}
-
-.section{
-  padding:30px 0 65px;
-}
-
+.section{padding:30px 0 65px}
 .section-heading{
   display:flex;
   justify-content:space-between;
@@ -200,32 +152,12 @@ section{scroll-margin-top:100px}
   gap:15px;
   margin-bottom:25px;
 }
-
-.section-title{
-  font-size:2rem;
-  font-weight:800;
-  letter-spacing:-.7px;
-}
-
-.section-description{
-  color:var(--muted);
-  margin-top:4px;
-}
-
-.section-link{
-  color:var(--purple-light);
-  font-weight:700;
-  white-space:nowrap;
-}
+.section-title{font-size:2rem;font-weight:800;letter-spacing:-.7px}
+.section-description{color:var(--muted);margin-top:4px}
+.section-link{color:var(--purple-light);font-weight:700;white-space:nowrap}
 
 /* SEARCH */
-
-.search-wrapper{
-  display:flex;
-  gap:12px;
-  margin:20px 0 25px;
-}
-
+.search-wrapper{display:flex;gap:12px;margin:20px 0 25px}
 .search-box{
   flex:1;
   max-width:550px;
@@ -236,11 +168,8 @@ section{scroll-margin-top:100px}
   color:white;
   outline:none;
 }
-
 .search-box:focus{border-color:var(--purple)}
-
 .search-box::placeholder{color:#83899e}
-
 .search-icon{
   color:var(--purple-light);
   font-size:1.2rem;
@@ -249,15 +178,8 @@ section{scroll-margin-top:100px}
   pointer-events:none;
 }
 
-/* CATEGORY FILTERS */
-
-.filters{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-bottom:30px;
-}
-
+/* FILTERS */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
 .filter-btn{
   border:1px solid var(--border);
   background:var(--panel);
@@ -269,22 +191,18 @@ section{scroll-margin-top:100px}
   cursor:pointer;
   transition:.2s;
 }
-
-.filter-btn:hover,
-.filter-btn.active{
+.filter-btn:hover,.filter-btn.active{
   background:var(--purple);
   color:white;
   border-color:var(--purple);
 }
 
-/* CONTENT CARDS */
-
+/* CARDS */
 .cards{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
   gap:27px;
 }
-
 .card{
   min-width:0;
   background:var(--panel);
@@ -293,29 +211,16 @@ section{scroll-margin-top:100px}
   overflow:hidden;
   transition:.3s;
 }
-
-.card:hover{
-  transform:translateY(-6px);
-  border-color:#7656c5;
-}
-
-.card-image{
-  height:340px;
-  overflow:hidden;
-  background:var(--panel2);
-}
-
+.card:hover{transform:translateY(-6px);border-color:#7656c5}
+.card-image{height:340px;overflow:hidden;background:var(--panel2)}
 .card-image img{
   width:100%;
   height:100%;
   object-fit:cover;
   transition:.4s;
 }
-
 .card:hover .card-image img{transform:scale(1.045)}
-
 .card-content{padding:19px}
-
 .card-category{
   display:inline-block;
   font-size:.72rem;
@@ -325,25 +230,9 @@ section{scroll-margin-top:100px}
   font-weight:800;
   margin-bottom:7px;
 }
-
-.card h3{
-  font-size:1.15rem;
-  margin-bottom:7px;
-}
-
-.card p{
-  color:var(--muted);
-  font-size:.9rem;
-  line-height:1.7;
-}
-
-.card-buttons{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-top:19px;
-}
-
+.card h3{font-size:1.15rem;margin-bottom:7px}
+.card p{color:var(--muted);font-size:.9rem;line-height:1.7}
+.card-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:19px}
 .card-btn{
   display:inline-block;
   padding:9px 15px;
@@ -354,61 +243,38 @@ section{scroll-margin-top:100px}
   font-size:.85rem;
   transition:.2s;
 }
-
 .card-btn:hover{background:#956fff}
-
-.card-btn.secondary{
-  background:#30364c;
-  color:#d6c8ff;
-}
-
-.no-results{
-  display:none;
-  text-align:center;
-  color:var(--muted);
-  padding:45px 10px;
-}
+.card-btn.secondary{background:#30364c;color:#d6c8ff}
+.no-results{display:none;text-align:center;color:var(--muted);padding:45px 10px}
 
 /* CATEGORY SHOWCASE */
-
 .category-grid{
   display:grid;
   grid-template-columns:repeat(4,1fr);
   gap:17px;
 }
-
 .category-card{
   min-height:170px;
   padding:23px;
+  display:block;
   background:linear-gradient(145deg,#252a41,#181c2d);
   border:1px solid var(--border);
   border-radius:19px;
   transition:.3s;
 }
-
 .category-card:hover{
   transform:translateY(-5px);
   border-color:var(--purple);
+  background:linear-gradient(145deg,#30284a,#181c2d);
 }
-
-.category-icon{
-  font-size:2rem;
-  margin-bottom:13px;
-}
-
+.category-icon{font-size:2rem;margin-bottom:13px}
 .category-card h3{font-size:1.05rem}
-
-.category-card p{
-  color:var(--muted);
-  font-size:.85rem;
-  margin-top:5px;
-}
+.category-card p{color:var(--muted);font-size:.85rem;margin-top:5px}
 
 /* ABOUT */
-
 .about-box{
   display:grid;
-  grid-template-columns: .9fr 1.5fr;
+  grid-template-columns:.9fr 1.5fr;
   gap:40px;
   align-items:center;
   background:var(--panel);
@@ -416,27 +282,20 @@ section{scroll-margin-top:100px}
   border-radius:25px;
   padding:30px;
 }
-
 .about-photo{
   width:100%;
   height:380px;
   object-fit:cover;
   border-radius:18px;
 }
-
 .about-text h2{
   font-family:'Playfair Display',serif;
   font-size:2.2rem;
   margin-bottom:17px;
 }
-
-.about-text p{
-  color:#b7bdce;
-  margin-bottom:15px;
-}
+.about-text p{color:#b7bdce;margin-bottom:15px}
 
 /* CONTACT */
-
 .contact-box{
   background:linear-gradient(130deg,#242a40,#1b2032);
   border:1px solid var(--border);
@@ -444,13 +303,8 @@ section{scroll-margin-top:100px}
   padding:38px;
   text-align:center;
 }
-
 .contact-box .section-title{margin-bottom:10px}
-
-.contact-box>p{
-  color:var(--muted);
-}
-
+.contact-box>p{color:var(--muted)}
 .contact-details{
   display:flex;
   justify-content:center;
@@ -458,7 +312,6 @@ section{scroll-margin-top:100px}
   gap:15px;
   margin-top:28px;
 }
-
 .contact-details a{
   padding:12px 17px;
   background:#30364b;
@@ -468,11 +321,9 @@ section{scroll-margin-top:100px}
   font-weight:700;
   transition:.2s;
 }
-
 .contact-details a:hover{background:var(--purple);color:white}
 
 /* FOOTER */
-
 footer{
   border-top:1px solid var(--border);
   padding:35px 0;
@@ -480,21 +331,13 @@ footer{
   text-align:center;
   color:var(--muted);
 }
-
-.footer-logo{
-  color:white;
-  font-size:1.5rem;
-  font-weight:800;
-  margin-bottom:7px;
-}
-
+.footer-logo{color:white;font-size:1.5rem;font-weight:800;margin-bottom:7px}
 .footer-quote{
   font-family:'Playfair Display',serif;
   color:#c8b5f3;
   font-style:italic;
   margin:18px 0;
 }
-
 .footer-links{
   display:flex;
   justify-content:center;
@@ -502,17 +345,14 @@ footer{
   flex-wrap:wrap;
   margin:18px 0;
 }
-
 .footer-links a:hover{color:var(--purple-light)}
 
 /* RESPONSIVE */
-
 @media(max-width:850px){
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .category-grid{grid-template-columns:repeat(2,1fr)}
   .about-box{grid-template-columns:1fr 1.3fr;gap:23px}
 }
-
 @media(max-width:600px){
   nav{min-height:70px}
   .logo{font-size:1.5rem}
@@ -528,24 +368,19 @@ footer{
     flex-direction:column;
     gap:17px;
   }
-
   .nav-links.open{display:flex}
   .menu-btn{display:block}
   .nav-cta{display:none}
-
   .hero{
     margin:17px auto 40px;
     padding:30px 23px;
     min-height:420px;
     border-radius:23px;
   }
-
   .hero h1{font-size:3rem}
   .hero p{font-size:.98rem}
-
   .section{padding:23px 0 45px}
   .section-title{font-size:1.65rem}
-
   .cards{gap:13px}
   .card{border-radius:15px}
   .card-image{height:225px}
@@ -553,21 +388,16 @@ footer{
   .card h3{font-size:.98rem}
   .card p{font-size:.82rem}
   .card-btn{padding:8px 10px;font-size:.77rem}
-
   .category-grid{gap:12px}
   .category-card{padding:17px;min-height:150px}
-
   .about-box{grid-template-columns:1fr;padding:19px}
   .about-photo{height:290px}
   .about-text h2{font-size:1.8rem}
-
   .contact-box{padding:25px 17px}
   .contact-details{gap:10px}
   .contact-details a{font-size:.82rem}
-
   .section-heading{align-items:start;flex-direction:column}
 }
-
 @media(max-width:380px){
   .hero h1{font-size:2.5rem}
   .cards{grid-template-columns:1fr}
@@ -582,10 +412,9 @@ footer{
 <header>
 <div class="container">
 <nav>
-
 <a href="#home" class="logo">UTUMA<span>.</span></a>
 
-<button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+<button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
 
 <div class="nav-links" id="navLinks">
 <a href="#home">Home</a>
@@ -595,8 +424,7 @@ footer{
 <a href="#contact">Contact</a>
 </div>
 
-<a href="#explore" class="nav-cta">Discover Stories ↗</a>
-
+<a href="library.html" class="nav-cta">Discover Stories ↗</a>
 </nav>
 </div>
 </header>
@@ -606,7 +434,6 @@ footer{
 <!-- HERO -->
 <section class="hero" id="home">
 <div class="hero-content">
-
 <span class="hero-tag">THE CREATIVE UNIVERSE OF UTUMA</span>
 
 <h1>Worlds beyond <span>imagination.</span></h1>
@@ -617,21 +444,18 @@ Discover books, comics, poetry, spoken-word performances
 and art from the creative world of utuma-ka-nokuthula.
 </p>
 
-<a href="#explore" class="hero-btn">Explore the Universe →</a>
-
+<a href="library.html" class="hero-btn">Explore the Universe →</a>
 </div>
 </section>
 
-
 <!-- FEATURED BOOKS -->
 <section class="section" id="books">
-
 <div class="section-heading">
 <div>
 <h2 class="section-title">Featured Books</h2>
 <p class="section-description">Stories that deserve to be experienced.</p>
 </div>
-<a href="#explore" class="section-link">Explore library ↗</a>
+<a href="books.html" class="section-link">Explore all books ↗</a>
 </div>
 
 <div class="cards">
@@ -699,10 +523,8 @@ and art from the creative world of utuma-ka-nokuthula.
 </div>
 </section>
 
-
 <!-- CATEGORIES -->
 <section class="section" id="categories">
-
 <div class="section-heading">
 <div>
 <h2 class="section-title">Explore Categories</h2>
@@ -712,49 +534,49 @@ and art from the creative world of utuma-ka-nokuthula.
 
 <div class="category-grid">
 
-<a href="#explore" class="category-card" data-category-link="Books">
+<a href="books.html" class="category-card">
 <div class="category-icon">📚</div>
 <h3>Books & Stories</h3>
 <p>Discover written worlds and original stories.</p>
 </a>
 
-<a href="#explore" class="category-card" data-category-link="Comics">
+<a href="comics.html" class="category-card">
 <div class="category-icon">🎨</div>
 <h3>Comics</h3>
 <p>Visual storytelling and illustrated adventures.</p>
 </a>
 
-<a href="#explore" class="category-card" data-category-link="Poetry">
+<a href="poetry.html" class="category-card">
 <div class="category-icon">✍️</div>
 <h3>Poetry</h3>
 <p>Words that speak what hearts cannot.</p>
 </a>
 
-<a href="#explore" class="category-card" data-category-link="Spoken Word">
+<a href="spoken-word.html" class="category-card">
 <div class="category-icon">🎙️</div>
 <h3>Spoken Word</h3>
 <p>Poetry brought to life through voice.</p>
 </a>
 
-<a href="#explore" class="category-card" data-category-link="Art">
+<a href="art.html" class="category-card">
 <div class="category-icon">🖼️</div>
 <h3>Art & Photography</h3>
 <p>Visual expressions, creativity and imagination.</p>
 </a>
 
-<a href="#explore" class="category-card" data-category-link="Postcards">
+<a href="postcards.html" class="category-card">
 <div class="category-icon">💌</div>
 <h3>Poet on Postcards</h3>
 <p>Poetry transformed into memorable visuals.</p>
 </a>
 
-<a href="#explore" class="category-card" data-category-link="Journal">
+<a href="journal.html" class="category-card">
 <div class="category-icon">📖</div>
 <h3>Journal & Reflections</h3>
 <p>Thoughts, reflections and personal writings.</p>
 </a>
 
-<a href="#explore" class="category-card" data-category-link="All">
+<a href="library.html" class="category-card">
 <div class="category-icon">✦</div>
 <h3>Discover Everything</h3>
 <p>Explore the entire UTUMA collection.</p>
@@ -763,15 +585,14 @@ and art from the creative world of utuma-ka-nokuthula.
 </div>
 </section>
 
-
 <!-- SEARCHABLE LIBRARY -->
 <section class="section" id="explore">
-
 <div class="section-heading">
 <div>
 <h2 class="section-title">Explore the Library</h2>
 <p class="section-description">Find something that speaks to you.</p>
 </div>
+<a href="library.html" class="section-link">Open full library ↗</a>
 </div>
 
 <div class="search-wrapper">
@@ -798,7 +619,6 @@ aria-label="Search library">
 <div class="cards" id="libraryGrid">
 
 <!-- BOOKS -->
-
 <article class="card library-item" data-category="Books" data-title="Dead Feelings">
 <div class="card-image"><img src="dead-feelings-cover1.jpg" alt="Dead Feelings"></div>
 <div class="card-content">
@@ -840,10 +660,9 @@ aria-label="Search library">
 </article>
 
 <!-- COMICS -->
-
 <article class="card library-item" data-category="Comics" data-title="Comic Collection">
 <div class="card-image">
-<div class="placeholder" style="height:100%;display:grid;place-content:center;text-align:center;background:linear-gradient(145deg,#49316e,#20283e)">
+<div style="height:100%;display:grid;place-content:center;text-align:center;background:linear-gradient(145deg,#49316e,#20283e)">
 <span style="font-size:4rem">🎨</span>
 <strong>Comic Universe</strong>
 </div>
@@ -857,7 +676,6 @@ aria-label="Search library">
 </article>
 
 <!-- POETRY -->
-
 <article class="card library-item" data-category="Poetry" data-title="Poetry Collection">
 <div class="card-image">
 <div style="height:100%;display:grid;place-content:center;text-align:center;background:linear-gradient(145deg,#34244f,#1d263b)">
@@ -874,7 +692,6 @@ aria-label="Search library">
 </article>
 
 <!-- SPOKEN WORD -->
-
 <article class="card library-item" data-category="Spoken Word" data-title="Spoken Word Collection">
 <div class="card-image">
 <div style="height:100%;display:grid;place-content:center;text-align:center;background:linear-gradient(145deg,#283d57,#171d31)">
@@ -891,7 +708,6 @@ aria-label="Search library">
 </article>
 
 <!-- ART -->
-
 <article class="card library-item" data-category="Art" data-title="Art and Photography">
 <div class="card-image">
 <div style="height:100%;display:grid;place-content:center;text-align:center;background:linear-gradient(145deg,#55405e,#22253b)">
@@ -908,7 +724,6 @@ aria-label="Search library">
 </article>
 
 <!-- POSTCARDS -->
-
 <article class="card library-item" data-category="Postcards" data-title="Poet on Postcards">
 <div class="card-image">
 <div style="height:100%;display:grid;place-content:center;text-align:center;background:linear-gradient(145deg,#60415b,#25233c)">
@@ -925,7 +740,6 @@ aria-label="Search library">
 </article>
 
 <!-- JOURNAL -->
-
 <article class="card library-item" data-category="Journal" data-title="Journal and Reflections">
 <div class="card-image">
 <div style="height:100%;display:grid;place-content:center;text-align:center;background:linear-gradient(145deg,#344a50,#1c2334)">
@@ -946,13 +760,10 @@ aria-label="Search library">
 <p class="no-results" id="noResults">
 No publications found. Try another search.
 </p>
-
 </section>
-
 
 <!-- ABOUT -->
 <section class="section" id="about">
-
 <div class="about-box">
 
 <img src="my photo.jpg" class="about-photo" alt="utuma-ka-nokuthula">
@@ -981,10 +792,8 @@ UTUMA is more than a collection of writings. It is a creative space where storie
 </div>
 </section>
 
-
 <!-- CONTACT -->
 <section class="section" id="contact">
-
 <div class="contact-box">
 <h2 class="section-title">Let's Connect.</h2>
 
@@ -994,34 +803,28 @@ or publication inquiries, feel free to reach out.
 </p>
 
 <div class="contact-details">
-
 <a href="mailto:utumamubraque@gmail.com">✉ Email</a>
-
 <a href="tel:+250780894984">☎ +250 780 894 984</a>
-
 <a href="tel:+250795458366">☎ +250 795 458 366</a>
-
 <a href="https://www.instagram.com/ka_nokuthula__?igsh=MXR0Mnl2ZHc2Nzd2dg==" target="_blank" rel="noopener">◎ Instagram</a>
-
 <a href="https://t.me/Utuma_ka_nokuthula" target="_blank" rel="noopener">✈ Telegram</a>
-
 </div>
 </div>
 </section>
 
 </main>
 
-
 <!-- FOOTER -->
 <footer>
 <div class="container">
-
 <div class="footer-logo">UTUMA.</div>
 <p>Writer • Poet • Storyteller</p>
 
 <div class="footer-links">
 <a href="#home">Home</a>
-<a href="#books">Books</a>
+<a href="books.html">Books</a>
+<a href="poetry.html">Poetry</a>
+<a href="library.html">Library</a>
 <a href="#categories">Categories</a>
 <a href="#about">About</a>
 <a href="#contact">Contact</a>
@@ -1032,14 +835,11 @@ or publication inquiries, feel free to reach out.
 </p>
 
 <p>© 2026 utuma-ka-nokuthula. All Rights Reserved.</p>
-
 </div>
 </footer>
 
-
-<!-- SEARCH AND FILTER -->
+<!-- SEARCH, FILTER AND MOBILE NAVIGATION -->
 <script>
-
 const searchInput = document.getElementById("searchInput");
 const filterButtons = document.querySelectorAll(".filter-btn");
 const libraryItems = document.querySelectorAll(".library-item");
@@ -1048,12 +848,10 @@ const noResults = document.getElementById("noResults");
 let selectedCategory = "All";
 
 function filterLibrary(){
-
   const searchTerm = searchInput.value.toLowerCase().trim();
   let visibleCount = 0;
 
   libraryItems.forEach(item => {
-
     const category = item.dataset.category;
     const title = item.dataset.title.toLowerCase();
     const description = item.innerText.toLowerCase();
@@ -1065,71 +863,42 @@ function filterLibrary(){
       title.includes(searchTerm) || description.includes(searchTerm);
 
     const show = categoryMatch && searchMatch;
-
     item.style.display = show ? "" : "none";
 
     if(show) visibleCount++;
-
   });
 
   noResults.style.display = visibleCount === 0 ? "block" : "none";
 }
 
 filterButtons.forEach(button => {
-
   button.addEventListener("click", () => {
-
     filterButtons.forEach(btn => btn.classList.remove("active"));
-
     button.classList.add("active");
-
     selectedCategory = button.dataset.filter;
-
     filterLibrary();
-
   });
-
 });
 
-searchInput.addEventListener("input",filterLibrary);
-
-
-// CATEGORY SHORTCUTS
-
-document.querySelectorAll("[data-category-link]").forEach(link => {
-
-  link.addEventListener("click", () => {
-
-    const category = link.dataset.categoryLink;
-
-    selectedCategory = category;
-
-    filterButtons.forEach(btn => {
-      btn.classList.toggle("active",btn.dataset.filter === category);
-    });
-
-    filterLibrary();
-
-  });
-
-});
-
+searchInput.addEventListener("input", filterLibrary);
 
 // MOBILE NAVIGATION
-
 const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
 
 menuBtn.addEventListener("click", () => {
-  navLinks.classList.toggle("open");
+  const isOpen = navLinks.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", isOpen);
+  menuBtn.textContent = isOpen ? "✕" : "☰";
 });
 
 document.querySelectorAll(".nav-links a").forEach(link => {
   link.addEventListener("click", () => {
     navLinks.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.textContent = "☰";
   });
 });
-
 </script>
 
 </body>
