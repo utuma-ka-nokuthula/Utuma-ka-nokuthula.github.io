@@ -1,397 +1,1136 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d0f1b">
 
-<meta name="google-site-verification" content="uUWRVCu999IOyQ3prC7dsn3CZzMXfMkC3VCejEBcsT8" />
+<meta name="google-site-verification" content="uUWRVCu999IOyQ3prC7dsn3CZzMXfMkC3VCejEBcsT8">
 
-<title>utuma-ka-nokuthula | African Writer, Poet and Author from Rwanda</title>
+<title>UTUMA | African Writer, Poet & Storyteller</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
 <style>
-*{
- margin:0;
- padding:0;
- box-sizing:border-box;
+:root{
+  --bg:#0d0f1b;
+  --panel:#1b2032;
+  --panel2:#242a40;
+  --purple:#8055ed;
+  --purple-light:#b99aff;
+  --white:#f7f7fb;
+  --muted:#a3a9bb;
+  --border:#34394d;
 }
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{scroll-behavior:smooth}
 
 body{
- font-family: Georgia, serif;
- background:#0f0f0f;
- color:#f5f5f5;
- line-height:1.7;
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  line-height:1.7;
 }
 
-a{
- text-decoration:none;
- color:#d4af37;
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+img{max-width:100%;display:block}
+
+.container{
+  width:min(1200px,92%);
+  margin:auto;
 }
+
+/* NAVIGATION */
 
 header{
- background:#000;
- position:sticky;
- top:0;
- z-index:1000;
- border-bottom:1px solid #222;
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(13,15,27,.94);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,.07);
 }
 
 nav{
- max-width:1200px;
- margin:auto;
- display:flex;
- justify-content:space-between;
- align-items:center;
-padding:15px 20px;
+  min-height:78px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:25px;
 }
 
 .logo{
- font-size:1.2rem;
- font-weight:bold;
- letter-spacing:1px;
+  font-size:1.8rem;
+  font-weight:800;
+  letter-spacing:-1.5px;
+}
+
+.logo span{color:var(--purple-light)}
+
+.nav-links{
+  display:flex;
+  gap:28px;
 }
 
 .nav-links a{
- margin-left:20px;
+  color:#c3c7d5;
+  font-weight:700;
+  font-size:.93rem;
+  transition:.2s;
 }
+
+.nav-links a:hover{color:var(--purple-light)}
+
+.nav-cta{
+  background:#29203f;
+  color:var(--purple-light);
+  padding:10px 19px;
+  border-radius:30px;
+  font-weight:800;
+  font-size:.9rem;
+}
+
+.menu-btn{
+  display:none;
+  background:none;
+  border:0;
+  color:white;
+  font-size:1.6rem;
+}
+
+/* HERO */
 
 .hero{
- height:90vh;
- background:
- linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.75)),
- url('my-photo.jpg');
- background-size:cover;
- background-position:center;
- display:flex;
- align-items:center;
- justify-content:center;
- text-align:center;
- padding:20px;
+  margin:32px auto 60px;
+  min-height:450px;
+  border-radius:32px;
+  padding:55px;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  background:
+    linear-gradient(90deg,rgba(13,15,27,.97),rgba(13,15,27,.65)),
+    url('my-photo.jpg') center/cover;
+  border:1px solid var(--border);
 }
 
-.hero-content h1{
- font-size:3rem;
- margin-bottom:10px;
+.hero::after{
+  content:"";
+  position:absolute;
+  width:350px;
+  height:350px;
+  background:var(--purple);
+  filter:blur(150px);
+  opacity:.18;
+  right:-100px;
+  top:-100px;
 }
 
-.hero-content p{
- font-size:1.2rem;
- color:#ddd;
+.hero-content{
+  position:relative;
+  z-index:2;
+  max-width:780px;
 }
 
-.btn{
- display:inline-block;
- margin-top:25px;
- padding:12px 25px;
- background:#d4af37;
- color:#000;
- border-radius:5px;
- font-weight:bold;
+.hero-tag{
+  display:inline-block;
+  padding:8px 17px;
+  background:#443164;
+  color:#d0b8ff;
+  border-radius:30px;
+  font-weight:800;
+  font-size:.8rem;
+  letter-spacing:1px;
 }
 
-section{
- max-width:1200px;
- margin:auto;
- padding:80px 20px;
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3rem,7vw,5.6rem);
+  line-height:1.08;
+  letter-spacing:-2px;
+  margin:25px 0 18px;
+}
+
+.hero h1 span{color:var(--purple-light)}
+
+.hero p{
+  color:#c6cad8;
+  font-size:1.1rem;
+  max-width:650px;
+}
+
+.hero-btn{
+  display:inline-block;
+  margin-top:30px;
+  padding:14px 27px;
+  background:var(--purple);
+  color:white;
+  border-radius:13px;
+  font-weight:800;
+  transition:.25s;
+}
+
+.hero-btn:hover{
+  transform:translateY(-3px);
+  background:#956fff;
+}
+
+/* GENERAL SECTIONS */
+
+section{scroll-margin-top:100px}
+
+.section{
+  padding:30px 0 65px;
+}
+
+.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:15px;
+  margin-bottom:25px;
 }
 
 .section-title{
- text-align:center;
- margin-bottom:40px;
- font-size:2rem;
- color:#d4af37;
+  font-size:2rem;
+  font-weight:800;
+  letter-spacing:-.7px;
 }
 
-.about{
- display:grid;
- grid-template-columns:1fr 2fr;
- gap:40px;
- align-items:center;
+.section-description{
+  color:var(--muted);
+  margin-top:4px;
 }
 
-.about img{
- width:100%;
- border-radius:10px;
+.section-link{
+  color:var(--purple-light);
+  font-weight:700;
+  white-space:nowrap;
 }
 
-.books{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
- gap:30px;
+/* SEARCH */
+
+.search-wrapper{
+  display:flex;
+  gap:12px;
+  margin:20px 0 25px;
 }
 
-.book-card{
- background:#181818;
- border:1px solid #2a2a2a;
- border-radius:10px;
- overflow:hidden;
- transition:.3s;
+.search-box{
+  flex:1;
+  max-width:550px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px 18px;
+  color:white;
+  outline:none;
 }
 
-.book-card:hover{
- transform:translateY(-5px);
+.search-box:focus{border-color:var(--purple)}
+
+.search-box::placeholder{color:#83899e}
+
+.search-icon{
+  color:var(--purple-light);
+  font-size:1.2rem;
+  align-self:center;
+  margin-left:-45px;
+  pointer-events:none;
 }
 
-.book-card img{
- width:100%;
- height:420px;
- object-fit:cover;
+/* CATEGORY FILTERS */
+
+.filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:30px;
 }
 
-.book-content{
- padding:20px;
+.filter-btn{
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:#c2c6d4;
+  padding:9px 17px;
+  border-radius:30px;
+  font-weight:700;
+  font-size:.88rem;
+  cursor:pointer;
+  transition:.2s;
 }
 
-.book-content h3{
- color:#d4af37;
- margin-bottom:10px;
+.filter-btn:hover,
+.filter-btn.active{
+  background:var(--purple);
+  color:white;
+  border-color:var(--purple);
 }
 
-.book-buttons{
- margin-top:20px;
+/* CONTENT CARDS */
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:27px;
 }
 
-.book-buttons a{
- display:inline-block;
- margin-right:10px;
- margin-bottom:10px;
- padding:10px 15px;
- border-radius:5px;
- background:#d4af37;
- color:#000;
- font-weight:bold;
+.card{
+  min-width:0;
+  background:var(--panel);
+  border:1px solid rgba(255,255,255,.055);
+  border-radius:20px;
+  overflow:hidden;
+  transition:.3s;
 }
 
-.contact{
- text-align:center;
+.card:hover{
+  transform:translateY(-6px);
+  border-color:#7656c5;
 }
 
-.contact p{
- margin-bottom:15px;
+.card-image{
+  height:340px;
+  overflow:hidden;
+  background:var(--panel2);
 }
+
+.card-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.4s;
+}
+
+.card:hover .card-image img{transform:scale(1.045)}
+
+.card-content{padding:19px}
+
+.card-category{
+  display:inline-block;
+  font-size:.72rem;
+  color:var(--purple-light);
+  text-transform:uppercase;
+  letter-spacing:1px;
+  font-weight:800;
+  margin-bottom:7px;
+}
+
+.card h3{
+  font-size:1.15rem;
+  margin-bottom:7px;
+}
+
+.card p{
+  color:var(--muted);
+  font-size:.9rem;
+  line-height:1.7;
+}
+
+.card-buttons{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:19px;
+}
+
+.card-btn{
+  display:inline-block;
+  padding:9px 15px;
+  border-radius:10px;
+  background:var(--purple);
+  color:white;
+  font-weight:700;
+  font-size:.85rem;
+  transition:.2s;
+}
+
+.card-btn:hover{background:#956fff}
+
+.card-btn.secondary{
+  background:#30364c;
+  color:#d6c8ff;
+}
+
+.no-results{
+  display:none;
+  text-align:center;
+  color:var(--muted);
+  padding:45px 10px;
+}
+
+/* CATEGORY SHOWCASE */
+
+.category-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:17px;
+}
+
+.category-card{
+  min-height:170px;
+  padding:23px;
+  background:linear-gradient(145deg,#252a41,#181c2d);
+  border:1px solid var(--border);
+  border-radius:19px;
+  transition:.3s;
+}
+
+.category-card:hover{
+  transform:translateY(-5px);
+  border-color:var(--purple);
+}
+
+.category-icon{
+  font-size:2rem;
+  margin-bottom:13px;
+}
+
+.category-card h3{font-size:1.05rem}
+
+.category-card p{
+  color:var(--muted);
+  font-size:.85rem;
+  margin-top:5px;
+}
+
+/* ABOUT */
+
+.about-box{
+  display:grid;
+  grid-template-columns: .9fr 1.5fr;
+  gap:40px;
+  align-items:center;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:25px;
+  padding:30px;
+}
+
+.about-photo{
+  width:100%;
+  height:380px;
+  object-fit:cover;
+  border-radius:18px;
+}
+
+.about-text h2{
+  font-family:'Playfair Display',serif;
+  font-size:2.2rem;
+  margin-bottom:17px;
+}
+
+.about-text p{
+  color:#b7bdce;
+  margin-bottom:15px;
+}
+
+/* CONTACT */
+
+.contact-box{
+  background:linear-gradient(130deg,#242a40,#1b2032);
+  border:1px solid var(--border);
+  border-radius:25px;
+  padding:38px;
+  text-align:center;
+}
+
+.contact-box .section-title{margin-bottom:10px}
+
+.contact-box>p{
+  color:var(--muted);
+}
+
+.contact-details{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:15px;
+  margin-top:28px;
+}
+
+.contact-details a{
+  padding:12px 17px;
+  background:#30364b;
+  border-radius:12px;
+  color:#cbb7ff;
+  font-size:.9rem;
+  font-weight:700;
+  transition:.2s;
+}
+
+.contact-details a:hover{background:var(--purple);color:white}
+
+/* FOOTER */
 
 footer{
- background:#000;
-text-align:center;
- padding:40px 20px;
- border-top:1px solid #222;
+  border-top:1px solid var(--border);
+  padding:35px 0;
+  margin-top:35px;
+  text-align:center;
+  color:var(--muted);
 }
 
-footer p{
- margin:8px 0;
+.footer-logo{
+  color:white;
+  font-size:1.5rem;
+  font-weight:800;
+  margin-bottom:7px;
 }
 
-@media(max-width:768px){
-
-.about{
- grid-template-columns:1fr;
+.footer-quote{
+  font-family:'Playfair Display',serif;
+  color:#c8b5f3;
+  font-style:italic;
+  margin:18px 0;
 }
 
-.hero-content h1{
- font-size:2.2rem;
+.footer-links{
+  display:flex;
+  justify-content:center;
+  gap:22px;
+  flex-wrap:wrap;
+  margin:18px 0;
 }
 
-.nav-links{
- display:none;
+.footer-links a:hover{color:var(--purple-light)}
+
+/* RESPONSIVE */
+
+@media(max-width:850px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .category-grid{grid-template-columns:repeat(2,1fr)}
+  .about-box{grid-template-columns:1fr 1.3fr;gap:23px}
 }
+
+@media(max-width:600px){
+  nav{min-height:70px}
+  .logo{font-size:1.5rem}
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:70px;
+    left:0;
+    right:0;
+    padding:22px 5%;
+    background:#141827;
+    border-bottom:1px solid var(--border);
+    flex-direction:column;
+    gap:17px;
+  }
+
+  .nav-links.open{display:flex}
+  .menu-btn{display:block}
+  .nav-cta{display:none}
+
+  .hero{
+    margin:17px auto 40px;
+    padding:30px 23px;
+    min-height:420px;
+    border-radius:23px;
+  }
+
+  .hero h1{font-size:3rem}
+  .hero p{font-size:.98rem}
+
+  .section{padding:23px 0 45px}
+  .section-title{font-size:1.65rem}
+
+  .cards{gap:13px}
+  .card{border-radius:15px}
+  .card-image{height:225px}
+  .card-content{padding:13px}
+  .card h3{font-size:.98rem}
+  .card p{font-size:.82rem}
+  .card-btn{padding:8px 10px;font-size:.77rem}
+
+  .category-grid{gap:12px}
+  .category-card{padding:17px;min-height:150px}
+
+  .about-box{grid-template-columns:1fr;padding:19px}
+  .about-photo{height:290px}
+  .about-text h2{font-size:1.8rem}
+
+  .contact-box{padding:25px 17px}
+  .contact-details{gap:10px}
+  .contact-details a{font-size:.82rem}
+
+  .section-heading{align-items:start;flex-direction:column}
+}
+
+@media(max-width:380px){
+  .hero h1{font-size:2.5rem}
+  .cards{grid-template-columns:1fr}
+  .card-image{height:330px}
 }
 </style>
 </head>
 
 <body>
 
+<!-- NAVIGATION -->
 <header>
+<div class="container">
 <nav>
-<div class="logo">utuma-ka-nokuthula</div>
 
-<div class="nav-links">
+<a href="#home" class="logo">UTUMA<span>.</span></a>
+
+<button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+
+<div class="nav-links" id="navLinks">
+<a href="#home">Home</a>
+<a href="#explore">Explore</a>
+<a href="#categories">Categories</a>
 <a href="#about">About</a>
-<a href="#books">Books</a>
 <a href="#contact">Contact</a>
 </div>
+
+<a href="#explore" class="nav-cta">Discover Stories ↗</a>
+
 </nav>
+</div>
 </header>
 
-<section class="hero">
-<div class="hero-content">
-<h1>utuma-ka-nokuthula</h1>
+<main class="container">
 
-<p>Writer • Poet • Storyteller</p>
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="hero-content">
+
+<span class="hero-tag">THE CREATIVE UNIVERSE OF UTUMA</span>
+
+<h1>Worlds beyond <span>imagination.</span></h1>
 
 <p>
-Words for the silent heart.
-Stories of love, faith, healing, gratitude,
-identity, and the journeys we carry within.
+Words for the silent heart. Stories for curious minds.
+Discover books, comics, poetry, spoken-word performances
+and art from the creative world of utuma-ka-nokuthula.
 </p>
 
-<a href="#books" class="btn">Explore My Books</a>
+<a href="#explore" class="hero-btn">Explore the Universe →</a>
+
 </div>
 </section>
 
-<section id="about">
-<h2 class="section-title">About the Author</h2>
 
-<div class="about">
+<!-- FEATURED BOOKS -->
+<section class="section" id="books">
 
-<img src="my photo.jpg" alt="utuma-ka-nokuthula">
-
+<div class="section-heading">
 <div>
+<h2 class="section-title">Featured Books</h2>
+<p class="section-description">Stories that deserve to be experienced.</p>
+</div>
+<a href="#explore" class="section-link">Explore library ↗</a>
+</div>
+
+<div class="cards">
+
+<article class="card">
+<div class="card-image">
+<img src="dead-feelings-cover1.jpg" alt="Dead Feelings book cover">
+</div>
+<div class="card-content">
+<span class="card-category">Book · Fiction</span>
+<h3>Dead Feelings</h3>
+<p>A journey through love, change, loss, healing and the seasons of the human heart.</p>
+<div class="card-buttons">
+<a href="dead feelings .html" class="card-btn">Read Online →</a>
+<a href="#contact" class="card-btn secondary">PDF Inquiry</a>
+</div>
+</div>
+</article>
+
+<article class="card">
+<div class="card-image">
+<img src="brigde of worlds cover.jpg" alt="The Bridge of Worlds book cover">
+</div>
+<div class="card-content">
+<span class="card-category">Book · Fiction</span>
+<h3>The Bridge of Worlds</h3>
+<p>A story of journeys, connections and the spaces between who we are and who we become.</p>
+<div class="card-buttons">
+<a href="brigde between worlds.html" class="card-btn">Read Online →</a>
+<a href="#contact" class="card-btn secondary">PDF Inquiry</a>
+</div>
+</div>
+</article>
+
+<article class="card">
+<div class="card-image">
+<img src="izimfano-zabakhokho-cover.png" alt="Izimfano Zabakhokho book cover">
+</div>
+<div class="card-content">
+<span class="card-category">Book · Heritage</span>
+<h3>Izimfano Zabakhokho</h3>
+<p>Inspired by ancestral wisdom, culture, heritage and the stories passed through generations.</p>
+<div class="card-buttons">
+<a href="izimfano zabakhokho.html" class="card-btn">Read Online →</a>
+<a href="#contact" class="card-btn secondary">PDF Inquiry</a>
+</div>
+</div>
+</article>
+
+<article class="card">
+<div class="card-image">
+<img src="couples retreat.png" alt="Couples Retreat book cover">
+</div>
+<div class="card-content">
+<span class="card-category">Book · Romance</span>
+<h3>Couples Retreat</h3>
+<p>A journey of unexpected experiences, relationships, complicated emotions and discovery.</p>
+<div class="card-buttons">
+<a href="couples retreat.html" class="card-btn">Read Online →</a>
+<a href="#contact" class="card-btn secondary">PDF Inquiry</a>
+</div>
+</div>
+</article>
+
+</div>
+</section>
+
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+
+<div class="section-heading">
+<div>
+<h2 class="section-title">Explore Categories</h2>
+<p class="section-description">Different expressions. One creative universe.</p>
+</div>
+</div>
+
+<div class="category-grid">
+
+<a href="#explore" class="category-card" data-category-link="Books">
+<div class="category-icon">📚</div>
+<h3>Books & Stories</h3>
+<p>Discover written worlds and original stories.</p>
+</a>
+
+<a href="#explore" class="category-card" data-category-link="Comics">
+<div class="category-icon">🎨</div>
+<h3>Comics</h3>
+<p>Visual storytelling and illustrated adventures.</p>
+</a>
+
+<a href="#explore" class="category-card" data-category-link="Poetry">
+<div class="category-icon">✍️</div>
+<h3>Poetry</h3>
+<p>Words that speak what hearts cannot.</p>
+</a>
+
+<a href="#explore" class="category-card" data-category-link="Spoken Word">
+<div class="category-icon">🎙️</div>
+<h3>Spoken Word</h3>
+<p>Poetry brought to life through voice.</p>
+</a>
+
+<a href="#explore" class="category-card" data-category-link="Art">
+<div class="category-icon">🖼️</div>
+<h3>Art & Photography</h3>
+<p>Visual expressions, creativity and imagination.</p>
+</a>
+
+<a href="#explore" class="category-card" data-category-link="Postcards">
+<div class="category-icon">💌</div>
+<h3>Poet on Postcards</h3>
+<p>Poetry transformed into memorable visuals.</p>
+</a>
+
+<a href="#explore" class="category-card" data-category-link="Journal">
+<div class="category-icon">📖</div>
+<h3>Journal & Reflections</h3>
+<p>Thoughts, reflections and personal writings.</p>
+</a>
+
+<a href="#explore" class="category-card" data-category-link="All">
+<div class="category-icon">✦</div>
+<h3>Discover Everything</h3>
+<p>Explore the entire UTUMA collection.</p>
+</a>
+
+</div>
+</section>
+
+
+<!-- SEARCHABLE LIBRARY -->
+<section class="section" id="explore">
+
+<div class="section-heading">
+<div>
+<h2 class="section-title">Explore the Library</h2>
+<p class="section-description">Find something that speaks to you.</p>
+</div>
+</div>
+
+<div class="search-wrapper">
+<input
+type="search"
+class="search-box"
+id="searchInput"
+placeholder="Search books, comics, poems, art..."
+aria-label="Search library">
+<span class="search-icon">⌕</span>
+</div>
+
+<div class="filters">
+<button class="filter-btn active" data-filter="All">All</button>
+<button class="filter-btn" data-filter="Books">Books</button>
+<button class="filter-btn" data-filter="Comics">Comics</button>
+<button class="filter-btn" data-filter="Poetry">Poetry</button>
+<button class="filter-btn" data-filter="Spoken Word">Spoken Word</button>
+<button class="filter-btn" data-filter="Art">Art</button>
+<button class="filter-btn" data-filter="Postcards">Postcards</button>
+<button class="filter-btn" data-filter="Journal">Journal</button>
+</div>
+
+<div class="cards" id="libraryGrid">
+
+<!-- BOOKS -->
+
+<article class="card library-item" data-category="Books" data-title="Dead Feelings">
+<div class="card-image"><img src="dead-feelings-cover1.jpg" alt="Dead Feelings"></div>
+<div class="card-content">
+<span class="card-category">Books</span>
+<h3>Dead Feelings</h3>
+<p>Love, loss, healing and growth.</p>
+<div class="card-buttons"><a href="dead feelings .html" class="card-btn">Read Online →</a></div>
+</div>
+</article>
+
+<article class="card library-item" data-category="Books" data-title="The Bridge of Worlds">
+<div class="card-image"><img src="brigde of worlds cover.jpg" alt="The Bridge of Worlds"></div>
+<div class="card-content">
+<span class="card-category">Books</span>
+<h3>The Bridge of Worlds</h3>
+<p>Journeys, connections and discovery.</p>
+<div class="card-buttons"><a href="brigde between worlds.html" class="card-btn">Read Online →</a></div>
+</div>
+</article>
+
+<article class="card library-item" data-category="Books" data-title="Izimfano Zabakhokho">
+<div class="card-image"><img src="izimfano-zabakhokho-cover.png" alt="Izimfano Zabakhokho"></div>
+<div class="card-content">
+<span class="card-category">Books</span>
+<h3>Izimfano Zabakhokho</h3>
+<p>Culture, heritage and ancestral wisdom.</p>
+<div class="card-buttons"><a href="izimfano zabakhokho.html" class="card-btn">Read Online →</a></div>
+</div>
+</article>
+
+<article class="card library-item" data-category="Books" data-title="Couples Retreat">
+<div class="card-image"><img src="couples retreat.png" alt="Couples Retreat"></div>
+<div class="card-content">
+<span class="card-category">Books</span>
+<h3>Couples Retreat</h3>
+<p>Relationships and unexpected journeys.</p>
+<div class="card-buttons"><a href="couples retreat.html" class="card-btn">Read Online →</a></div>
+</div>
+</article>
+
+<!-- COMICS -->
+
+<article class="card library-item" data-category="Comics" data-title="Comic Collection">
+<div class="card-image">
+<div class="placeholder" style="height:100%;display:grid;place-content:center;text-align:center;background:linear-gradient(145deg,#49316e,#20283e)">
+<span style="font-size:4rem">🎨</span>
+<strong>Comic Universe</strong>
+</div>
+</div>
+<div class="card-content">
+<span class="card-category">Comics</span>
+<h3>Comic Universe</h3>
+<p>Illustrated stories, characters and adventures.</p>
+<div class="card-buttons"><a href="comics.html" class="card-btn">Explore Comics →</a></div>
+</div>
+</article>
+
+<!-- POETRY -->
+
+<article class="card library-item" data-category="Poetry" data-title="Poetry Collection">
+<div class="card-image">
+<div style="height:100%;display:grid;place-content:center;text-align:center;background:linear-gradient(145deg,#34244f,#1d263b)">
+<span style="font-size:4rem">✍️</span>
+<strong style="font-family:Georgia,serif;font-size:1.5rem">Words Unspoken</strong>
+</div>
+</div>
+<div class="card-content">
+<span class="card-category">Poetry</span>
+<h3>Poetry Collection</h3>
+<p>Love, faith, healing, pain and everything between.</p>
+<div class="card-buttons"><a href="poetry.html" class="card-btn">Explore Poetry →</a></div>
+</div>
+</article>
+
+<!-- SPOKEN WORD -->
+
+<article class="card library-item" data-category="Spoken Word" data-title="Spoken Word Collection">
+<div class="card-image">
+<div style="height:100%;display:grid;place-content:center;text-align:center;background:linear-gradient(145deg,#283d57,#171d31)">
+<span style="font-size:4rem">🎙️</span>
+<strong style="font-size:1.4rem">The Spoken Soul</strong>
+</div>
+</div>
+<div class="card-content">
+<span class="card-category">Spoken Word</span>
+<h3>The Spoken Soul</h3>
+<p>Poetry, performance and words through voice.</p>
+<div class="card-buttons"><a href="spoken-word.html" class="card-btn">Watch & Listen →</a></div>
+</div>
+</article>
+
+<!-- ART -->
+
+<article class="card library-item" data-category="Art" data-title="Art and Photography">
+<div class="card-image">
+<div style="height:100%;display:grid;place-content:center;text-align:center;background:linear-gradient(145deg,#55405e,#22253b)">
+<span style="font-size:4rem">🖼️</span>
+<strong style="font-size:1.4rem">Visual Thoughts</strong>
+</div>
+</div>
+<div class="card-content">
+<span class="card-category">Art & Photography</span>
+<h3>Visual Thoughts</h3>
+<p>Visual art, imagination and creative expressions.</p>
+<div class="card-buttons"><a href="art.html" class="card-btn">View Gallery →</a></div>
+</div>
+</article>
+
+<!-- POSTCARDS -->
+
+<article class="card library-item" data-category="Postcards" data-title="Poet on Postcards">
+<div class="card-image">
+<div style="height:100%;display:grid;place-content:center;text-align:center;background:linear-gradient(145deg,#60415b,#25233c)">
+<span style="font-size:4rem">💌</span>
+<strong style="font-family:Georgia,serif;font-size:1.4rem">Poet on Postcards</strong>
+</div>
+</div>
+<div class="card-content">
+<span class="card-category">Poetry Postcards</span>
+<h3>Poet on Postcards</h3>
+<p>Short poems and meaningful words on visual cards.</p>
+<div class="card-buttons"><a href="postcards.html" class="card-btn">View Postcards →</a></div>
+</div>
+</article>
+
+<!-- JOURNAL -->
+
+<article class="card library-item" data-category="Journal" data-title="Journal and Reflections">
+<div class="card-image">
+<div style="height:100%;display:grid;place-content:center;text-align:center;background:linear-gradient(145deg,#344a50,#1c2334)">
+<span style="font-size:4rem">📖</span>
+<strong style="font-family:Georgia,serif;font-size:1.4rem">Between the Lines</strong>
+</div>
+</div>
+<div class="card-content">
+<span class="card-category">Journal</span>
+<h3>Between the Lines</h3>
+<p>Personal thoughts, reflections and observations.</p>
+<div class="card-buttons"><a href="journal.html" class="card-btn">Explore Journal →</a></div>
+</div>
+</article>
+
+</div>
+
+<p class="no-results" id="noResults">
+No publications found. Try another search.
+</p>
+
+</section>
+
+
+<!-- ABOUT -->
+<section class="section" id="about">
+
+<div class="about-box">
+
+<img src="my photo.jpg" class="about-photo" alt="utuma-ka-nokuthula">
+
+<div class="about-text">
+<span class="card-category">THE CREATOR BEHIND THE WORDS</span>
+<h2>About the Author</h2>
 
 <p>
 utuma-ka-nokuthula is an African writer, poet, and storyteller from Rwanda whose work explores the silent depths of the human heart.
 </p>
 
-<br>
-
 <p>
 Through poetry, reflective prose, and storytelling, he writes about love, faith, healing, gratitude, identity, loss, and personal growth. His words are shaped by both lived experience and careful observation of the emotional journeys people carry within themselves.
 </p>
-
-<br>
 
 <p>
 Through works such as Dead Feelings, The Bridge of Worlds, and Izimfano Zabakhokho, he invites readers into stories and reflections that challenge, comfort, and inspire.
 </p>
 
+<p>
+UTUMA is more than a collection of writings. It is a creative space where stories, voices, imagination and art meet.
+</p>
 </div>
 
 </div>
 </section>
 
-<section id="books">
 
-<h2 class="section-title">Featured Books</h2>
+<!-- CONTACT -->
+<section class="section" id="contact">
 
-<div class="books">
-
-<div class="book-card">
-<img src="dead-feelings-cover1.jpg" alt="Dead Feelings">
-
-<div class="book-content">
-<h3>Dead Feelings</h3>
+<div class="contact-box">
+<h2 class="section-title">Let's Connect.</h2>
 
 <p>
-A journey through the seasons of the heart exploring love, change, loss, healing, and growth.
+For downloadable copies, collaborations, feedback,
+or publication inquiries, feel free to reach out.
 </p>
 
-<div class="book-buttons">
-<a href="dead feelings .html">Read Online</a>
-<a href="#contact">Contact Author for PDF</a>
-</div>
+<div class="contact-details">
+
+<a href="mailto:utumamubraque@gmail.com">✉ Email</a>
+
+<a href="tel:+250780894984">☎ +250 780 894 984</a>
+
+<a href="tel:+250795458366">☎ +250 795 458 366</a>
+
+<a href="https://www.instagram.com/ka_nokuthula__?igsh=MXR0Mnl2ZHc2Nzd2dg==" target="_blank" rel="noopener">◎ Instagram</a>
+
+<a href="https://t.me/Utuma_ka_nokuthula" target="_blank" rel="noopener">✈ Telegram</a>
 
 </div>
 </div>
-
-<div class="book-card">
-<img src="brigde of worlds cover.jpg" alt="The Bridge of Worlds">
-
-<div class="book-content">
-<h3>The Bridge of Worlds</h3>
-
-<p>
-A story of journeys, connections, and the spaces that exist between who we are and who we are becoming.
-</p>
-
-<div class="book-buttons">
-<a href="brigde between worlds.html">Read Online</a>
-<a href="#contact">Contact Author for PDF</a>
-</div>
-
-</div>
-</div>
-
-<div class="book-card">
-<img src="izimfano-zabakhokho-cover.png" alt="Izimfano Zabakhokho">
-
-<div class="book-content">
-<h3>Izimfano Zabakhokho</h3>
-
-<p>
-Inspired by ancestral wisdom, culture, heritage, and the stories passed from one generation to the next.
-</p>
-
-<div class="book-buttons">
-<a href="#">Read Online</a>
-<a href="#contact">Contact Author for PDF</a>
-</div>
-
-</div>
-</div>
-
-<div class="book-card">
-<img src="couples retreat.png" alt="couples retreat">
-
-<div class="book-content">
-<h3>couples retreat</h3>
-
-<p>
-A journey through the seasons of the heart exploring love, change, loss, healing, and growth.
-</p>
-
-<div class="book-buttons">
-<a href="couples retreat.html">Read Online</a>
-<a href="#contact">Contact Author for PDF</a>
-</div>
-
-</div>
-</div>
-
 </section>
 
-<section id="contact" class="contact">
+</main>
 
-<h2 class="section-title">Contact the Author</h2>
 
-<p>
-For downloadable copies, collaborations, feedback, or inquiries,
-please contact me directly.
-</p>
-
-<p>
-📧 Email: utumamubraque@gmail.com
-</p>
-
-<p>
-📱 Phone: +250 780 894 984
-</p>
-
-<p>
-📱 Phone: +250 795 458 366
-</p>
-
-<p>
-📷 Instagram:
-<a href="https://www.instagram.com/ka_nokuthula__?igsh=MXR0Mnl2ZHc2Nzd2dg==" target="_blank">
-@ka_nokuthula__
-</a>
-</p>
-
-<p>
-📨 Telegram:
-<a href="https://t.me/Utuma_ka_nokuthula" target="_blank">
-@Utuma_ka_nokuthula
-</a>
-</p>
-
-</section>
-
+<!-- FOOTER -->
 <footer>
+<div class="container">
 
-<p><strong>utuma-ka-nokuthula</strong></p>
-
+<div class="footer-logo">UTUMA.</div>
 <p>Writer • Poet • Storyteller</p>
 
-<p>
-Dead Feelings • The Bridge of Worlds • Izimfano Zabakhokho
-</p>
+<div class="footer-links">
+<a href="#home">Home</a>
+<a href="#books">Books</a>
+<a href="#categories">Categories</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</div>
 
-<p>
-© 2026 utuma-ka-nokuthula. All Rights Reserved.
-</p>
-
-<p>
+<p class="footer-quote">
 "Some feelings die, but the heart that carried them learns how to live again."
 </p>
 
+<p>© 2026 utuma-ka-nokuthula. All Rights Reserved.</p>
+
+</div>
 </footer>
+
+
+<!-- SEARCH AND FILTER -->
+<script>
+
+const searchInput = document.getElementById("searchInput");
+const filterButtons = document.querySelectorAll(".filter-btn");
+const libraryItems = document.querySelectorAll(".library-item");
+const noResults = document.getElementById("noResults");
+
+let selectedCategory = "All";
+
+function filterLibrary(){
+
+  const searchTerm = searchInput.value.toLowerCase().trim();
+  let visibleCount = 0;
+
+  libraryItems.forEach(item => {
+
+    const category = item.dataset.category;
+    const title = item.dataset.title.toLowerCase();
+    const description = item.innerText.toLowerCase();
+
+    const categoryMatch =
+      selectedCategory === "All" || category === selectedCategory;
+
+    const searchMatch =
+      title.includes(searchTerm) || description.includes(searchTerm);
+
+    const show = categoryMatch && searchMatch;
+
+    item.style.display = show ? "" : "none";
+
+    if(show) visibleCount++;
+
+  });
+
+  noResults.style.display = visibleCount === 0 ? "block" : "none";
+}
+
+filterButtons.forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    filterButtons.forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    selectedCategory = button.dataset.filter;
+
+    filterLibrary();
+
+  });
+
+});
+
+searchInput.addEventListener("input",filterLibrary);
+
+
+// CATEGORY SHORTCUTS
+
+document.querySelectorAll("[data-category-link]").forEach(link => {
+
+  link.addEventListener("click", () => {
+
+    const category = link.dataset.categoryLink;
+
+    selectedCategory = category;
+
+    filterButtons.forEach(btn => {
+      btn.classList.toggle("active",btn.dataset.filter === category);
+    });
+
+    filterLibrary();
+
+  });
+
+});
+
+
+// MOBILE NAVIGATION
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+  });
+});
+
+</script>
 
 </body>
 </html>
