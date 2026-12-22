@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0d0f1b">
 
-<title>I'm black| UTUMA</title>
+<title>I'm Black | UTUMA</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -22,13 +22,15 @@
 --border:#34394d;
 }
 
-• {
+* {
 box-sizing:border-box;
 margin:0;
 padding:0;
 }
 
-html {scroll-behavior:smooth}
+html {
+scroll-behavior:smooth;
+}
 
 body {
 font-family:'DM Sans',sans-serif;
@@ -69,12 +71,18 @@ font-size:1.6rem;
 font-weight:800;
 }
 
-.logo span {color:var(--light)}
+.logo span {
+color:var(--light);
+}
 
 .back {
 color:var(--light);
 font-size:.9rem;
 font-weight:700;
+}
+
+.back:hover {
+color:white;
 }
 
 .progress-track {
@@ -249,9 +257,22 @@ padding-top:35px;
 }
 
 @media(max-width:600px) {
-.poem-header {padding-top:50px}
-.poem-text {font-size:1.1rem;line-height:2}
-.poem-box {padding:25px 17px}
+.poem-header {
+padding-top:50px;
+}
+
+.poem-text {
+font-size:1.1rem;
+line-height:2;
+}
+
+.poem-box {
+padding:25px 17px;
+}
+
+nav {
+min-height:62px;
+}
 }
 </style>
 </head>
@@ -261,11 +282,15 @@ padding-top:35px;
 <header>
 <div class="container">
 <nav>
-<a class="logo" href="../index.html">UTUMA<span>.</span></a>
 
-<a class="back" href="../poetry.html">
+<a class="logo" href="index.html">
+UTUMA<span>.</span>
+</a>
+
+<a class="back" href="poetry.html">
 ← Back to Poetry
 </a>
+
 </nav>
 </div>
 </header>
@@ -278,11 +303,11 @@ padding-top:35px;
 
 <section class="poem-header">
 
-<span class="tag"> A poem by utuma.the.poet</span>
+<span class="tag">A poem by utuma.the.poet</span>
 
 <h1>I'M BLACK</h1>
 
-<p class="subtitle">Skin · Colour · </p>
+<p class="subtitle">Skin · Colour · Identity</p>
 
 <div class="divider"></div>
 
@@ -294,11 +319,11 @@ The skin colour made us feel different.
 
 <div class="tools">
 
-<button class="tool" onclick="changeSize(-0.1)">
+<button class="tool" onclick="changeSize(-0.1)" aria-label="Decrease font size">
 A−
 </button>
 
-<button class="tool" onclick="changeSize(0.1)">
+<button class="tool" onclick="changeSize(0.1)" aria-label="Increase font size">
 A+
 </button>
 
@@ -347,7 +372,7 @@ they did not create.
 I'm black.<br>
 And there is nothing dark about knowing<br>
 where I come from.<br>
-<span class="final-line">My skin is not a shadow.It is history still breathing.</span>
+<span class="final-line">My skin is not a shadow. It is history still breathing.</span>
 </div>
 
 </div>
@@ -364,11 +389,11 @@ Thank you for spending a moment inside these words.
 
 <div class="bottom-actions">
 
-<a class="btn secondary" href="../poetry.html">
+<a class="btn secondary" href="poetry.html">
 ← More Poetry
 </a>
 
-<a class="btn" href="../index.html">
+<a class="btn" href="index.html">
 Explore UTUMA
 </a>
 
@@ -378,9 +403,13 @@ Explore UTUMA
 
 <footer>
 <div class="container">
+
 <strong style="color:white">UTUMA.</strong>
+
 <p>Writer • Poet • Storyteller</p>
+
 <p>© 2026 utuma-ka-nokuthula. All Rights Reserved.</p>
+
 </div>
 </footer>
 
@@ -410,21 +439,35 @@ document.body.classList.contains("focus-mode")
 }
 
 function sharePoem() {
-if(navigator.share) {
-navigator.share({
-title:"I'M BLACK",
+const shareData = {
+title:"I'M BLACK | UTUMA",
 text:"Read this poem by utuma.the.poet.",
 url:window.location.href
+};
+
+if(navigator.share) {
+navigator.share(shareData).catch(error => {
+if(error.name !== "AbortError") {
+copyPoemLink();
+}
 });
 } else {
-navigator.clipboard.writeText(window.location.href);
-alert("Poem link copied!");
+copyPoemLink();
 }
 }
 
-window.addEventListener("scroll", function() {
-const scrollTop =
-document.documentElement.scrollTop;
+function copyPoemLink() {
+if(navigator.clipboard && window.isSecureContext) {
+navigator.clipboard.writeText(window.location.href)
+.then(() => alert("Poem link copied!"))
+.catch(() => alert("Please copy this page's link from your browser."));
+} else {
+alert("Please copy this page's link from your browser.");
+}
+}
+
+function updateProgress() {
+const scrollTop = document.documentElement.scrollTop;
 
 const scrollHeight =
 document.documentElement.scrollHeight -
@@ -435,10 +478,14 @@ scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
 
 document.getElementById("progress").style.width =
 percentage + "%";
-});
+}
+
+window.addEventListener("scroll", updateProgress);
+window.addEventListener("resize", updateProgress);
+
+updateProgress();
 
 </script>
 
 </body>
 </html>
-
