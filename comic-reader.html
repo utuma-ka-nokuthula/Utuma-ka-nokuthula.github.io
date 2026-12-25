@@ -22,11 +22,11 @@
 --border:#34394d;
 }
 
-  * {
+* {
 box-sizing:border-box;
 margin:0;
 padding:0;
-  }
+}
 
 body {
 background:var(--bg);
@@ -36,21 +36,13 @@ min-height:100vh;
 line-height:1.6;
 }
 
-button, select {
-font:inherit;
-}
-
-a {
-color:inherit;
-text-decoration:none;
-}
+button, select {font:inherit}
+a {color:inherit;text-decoration:none}
 
 .container {
 width:min(1100px,94%);
 margin:auto;
 }
-
-/* HEADER */
 
 header {
 background:rgba(13,15,27,.96);
@@ -74,17 +66,13 @@ font-size:1.5rem;
 font-weight:800;
 }
 
-.logo span {
-color:var(--light);
-}
+.logo span {color:var(--light)}
 
 .back-link {
 color:var(--light);
 font-size:.9rem;
 font-weight:700;
 }
-
-/* READER INTRO */
 
 .reader-heading {
 text-align:center;
@@ -110,8 +98,6 @@ margin:12px 0;
 color:var(--muted);
 font-size:.9rem;
 }
-
-/* SELECTORS */
 
 .reader-settings {
 display:flex;
@@ -147,8 +133,6 @@ outline:none;
 .selector-group select:focus {
 border-color:var(--light);
 }
-
-/* COMIC STAGE */
 
 .comic-stage {
 position:relative;
@@ -217,8 +201,6 @@ color:var(--light);
 margin-bottom:8px;
 }
 
-/* PAGE NAVIGATION */
-
 .page-controls {
 display:flex;
 justify-content:center;
@@ -273,8 +255,6 @@ background:var(--purple);
 transition:width .2s;
 }
 
-/* EXTRA TOOLS */
-
 .extra-tools {
 display:flex;
 justify-content:center;
@@ -298,8 +278,6 @@ border-color:var(--light);
 color:white;
 }
 
-/* FOOTER */
-
 footer {
 border-top:1px solid var(--border);
 padding:25px 0;
@@ -308,11 +286,7 @@ color:var(--muted);
 font-size:.85rem;
 }
 
-footer strong {
-color:white;
-}
-
-/* FULLSCREEN */
+footer strong {color:white}
 
 body.fullscreen-mode header,
 body.fullscreen-mode .reader-heading,
@@ -321,9 +295,7 @@ body.fullscreen-mode footer {
 display:none;
 }
 
-body.fullscreen-mode .container {
-width:100%;
-}
+body.fullscreen-mode .container {width:100%}
 
 body.fullscreen-mode .comic-stage {
 max-width:none;
@@ -333,34 +305,15 @@ border-radius:0;
 margin:0;
 }
 
-body.fullscreen-mode #comicPage {
-max-height:85vh;
-}
-
-body.fullscreen-mode .page-controls {
-margin:15px;
-}
-
-body.fullscreen-mode .extra-tools {
-margin:15px;
-}
+body.fullscreen-mode #comicPage {max-height:85vh}
+body.fullscreen-mode .page-controls {margin:15px}
+body.fullscreen-mode .extra-tools {margin:15px}
 
 @media(max-width:600px) {
-nav {
-min-height:60px;
-}
-
-.logo {
-font-size:1.25rem;
-}
-
-.reader-heading {
-padding-top:25px;
-}
-
-.reader-settings {
-gap:8px;
-}
+nav {min-height:60px}
+.logo {font-size:1.25rem}
+.reader-heading {padding-top:25px}
+.reader-settings {gap:8px}
 
 .selector-group select {
 min-width:130px;
@@ -374,13 +327,8 @@ min-height:300px;
 border-radius:10px;
 }
 
-#comicPage {
-max-height:65vh;
-}
-
-.page-controls {
-gap:10px;
-}
+#comicPage {max-height:65vh}
+.page-controls {gap:10px}
 
 .control-btn {
 padding:10px 13px;
@@ -401,15 +349,8 @@ font-size:.58rem;
 <header>
 <div class="container">
 <nav>
-
-<a class="logo" href="index.html">
-UTUMA<span>.</span>
-</a>
-
-<a class="back-link" href="comics.html">
-← Comics Library
-</a>
-
+<a class="logo" href="index.html">UTUMA<span>.</span></a>
+<a class="back-link" href="comics.html">← Comics Library</a>
 </nav>
 </div>
 </header>
@@ -417,15 +358,9 @@ UTUMA<span>.</span>
 <main class="container">
 
 <section class="reader-heading">
-
 <span class="tag">UTUMA DIGITAL COMICS</span>
-
-<h1 id="comicTitle">The Boy Who Could Hear Tomorrow</h1>
-
-<p id="comicDescription">
-A story told one page at a time.
-</p>
-
+<h1 id="comicTitle">Loading comic...</h1>
+<p id="comicDescription">A story told one page at a time.</p>
 </section>
 
 <section class="reader-settings">
@@ -448,9 +383,7 @@ A story told one page at a time.
 
 <img id="comicPage" src="" alt="Comic page">
 
-<div class="watermark">
-utuma-ka-nokuthula
-</div>
+<div class="watermark">utuma-ka-nokuthula</div>
 
 <div class="image-error" id="imageError">
 <div>
@@ -471,9 +404,7 @@ Check that the image filename and folder are correct.
 ← Previous
 </button>
 
-<div class="page-counter" id="pageCounter">
-01 / 01
-</div>
+<div class="page-counter" id="pageCounter">01 / 01</div>
 
 <button class="control-btn" id="nextBtn" onclick="changePage(1)">
 Next →
@@ -511,84 +442,10 @@ Back to Library
 </div>
 </footer>
 
+<script src="comics-data.js"></script>
+
 <script>
-
-/*
-COMIC LIBRARY DATA
-
-Add your comic titles and chapters here.
-
-Each page must point to an actual image in your
-GitHub repository.
-*/
-
-
-const comics = {
-
-"the-boy-who-could-hear-tomorrow": {
-title: "The Boy Who Could Hear Tomorrow",
-description: "A story of time, memories and the things we cannot change.",
-
-chapters: [
-
-{
-title: "Chapter 1",
-pages: [
-"comics/the-boy-who-could-hear-tomorrow/chapter-1/page-01.jpg",
-"comics/the-boy-who-could-hear-tomorrow/chapter-1/page-02.jpg",
-"comics/the-boy-who-could-hear-tomorrow/chapter-1/page-03.jpg",
-"comics/the-boy-who-could-hear-tomorrow/chapter-1/page-04.jpg",
-"comics/the-boy-who-could-hear-tomorrow/chapter-1/page-05.jpg",
-"comics/the-boy-who-could-hear-tomorrow/chapter-1/page-06.jpg",
-"comics/the-boy-who-could-hear-tomorrow/chapter-1/page-07.jpg",
-"comics/the-boy-who-could-hear-tomorrow/chapter-1/page-08.jpg",
-"comics/the-boy-who-could-hear-tomorrow/chapter-1/page-09.jpg",
-"comics/the-boy-who-could-hear-tomorrow/chapter-1/page-010.jpg",
-"comics/the-boy-who-could-hear-tomorrow/chapter-1/page-011.jpg",
-"comics/the-boy-who-could-hear-tomorrow/chapter-1/page-012.jpg"
- ]
-},
-/*
-{
-title: "Chapter 2",
-pages: [
-"comics/the-boy-who-could-hear-tomorrow/chapter-2/page-01.jpg",
-"comics/the-boy-who-could-hear-tomorrow/chapter-2/page-02.jpg"
- ]
-}
-
-]
-},
-
-/* ADD YOUR NEXT COMIC BELOW
-
-"another-comic": {
-title: "Another Comic",
-description: "Write your comic description here.",
-
-chapters: [
-{
-title: "Chapter 1",
-pages: [
-"comics/another-comic/chapter-1/page-01.jpg",
-"comics/another-comic/chapter-1/page-02.jpg"
- ]
-},
-
-{
-title: "Chapter 2",
-pages: [
-"comics/another-comic/chapter-2/page-01.jpg"
- ]
-}
-]
-}
-
-};
-*/
-
-
-// READER ELEMENTS
+const comics = window.comics || {};
 
 const comicSelect = document.getElementById("comicSelect");
 const chapterSelect = document.getElementById("chapterSelect");
@@ -604,173 +461,179 @@ const requestedComic = params.get("comic");
 const requestedChapter = Number(params.get("chapter")) || 1;
 
 
-// INITIALIZE
+// INITIALIZE READER
 
 function initializeReader() {
+  const comicIDs = Object.keys(comics);
 
-const comicIDs = Object.keys(comics);
+  comicSelect.innerHTML = "";
 
-comicSelect.innerHTML = "";
+  if (!comicIDs.length) {
+    document.getElementById("comicTitle").textContent =
+      "No comics added yet";
 
-comicIDs.forEach(id => {
-const option = document.createElement("option");
-option.value = id;
-option.textContent = comics[id].title;
-comicSelect.appendChild(option);
-});
+    document.getElementById("comicDescription").textContent =
+      "Please check back later.";
 
-if (!comicIDs.length) {
-document.getElementById("comicTitle").textContent =
-"No comics added yet";
-return;
-}
+    showError("There are no comics in the comic database yet.");
+    return;
+  }
 
-currentComic =
-requestedComic && comics[requestedComic]
-? requestedComic
-: comicIDs[0];
+  comicIDs.forEach(id => {
+    const option = document.createElement("option");
+    option.value = id;
+    option.textContent = comics[id].title;
+    comicSelect.appendChild(option);
+  });
 
-comicSelect.value = currentComic;
+  currentComic =
+    requestedComic && comics[requestedComic]
+      ? requestedComic
+      : comicIDs[0];
 
-loadComic(true);
+  comicSelect.value = currentComic;
+
+  loadComic(true);
 }
 
 
 // LOAD SELECTED COMIC
 
 function loadComic(useRequestedChapter = false) {
+  currentComic = comicSelect.value;
 
-currentComic = comicSelect.value;
+  const comic = comics[currentComic];
 
-const comic = comics[currentComic];
+  if (!comic) return;
 
-document.getElementById("comicTitle").textContent = comic.title;
-document.getElementById("comicDescription").textContent =
-comic.description;
+  document.getElementById("comicTitle").textContent = comic.title;
+  document.getElementById("comicDescription").textContent =
+    comic.description || "A story told one page at a time.";
 
-chapterSelect.innerHTML = "";
+  chapterSelect.innerHTML = "";
 
-comic.chapters.forEach((chapter, index) => {
+  const chapters = comic.chapters || [];
 
-const option = document.createElement("option");
-option.value = index;
-option.textContent = chapter.title;
+  chapters.forEach((chapter, index) => {
+    const option = document.createElement("option");
+    option.value = index;
+    option.textContent = chapter.title;
+    chapterSelect.appendChild(option);
+  });
 
-chapterSelect.appendChild(option);
+  if (!chapters.length) {
+    currentChapter = 0;
+    currentPage = 0;
+    showError("No chapters have been added to this comic yet.");
+    updateURL();
+    return;
+  }
 
-});
+  currentChapter = useRequestedChapter
+    ? Math.min(Math.max(requestedChapter - 1, 0), chapters.length - 1)
+    : 0;
 
-if (!comic.chapters.length) {
-comicPage.style.display = "none";
-imageError.style.display = "flex";
-document.getElementById("errorMessage").textContent =
-"No chapters have been added to this comic yet.";
-document.getElementById("pageCounter").textContent = "00 / 00";
-return;
-}
+  chapterSelect.value = currentChapter;
 
-currentChapter = useRequestedChapter
-? Math.min(Math.max(requestedChapter - 1, 0), comic.chapters.length - 1)
-: 0;
-
-chapterSelect.value = currentChapter;
-
-loadChapter();
+  loadChapter();
 }
 
 
 // LOAD SELECTED CHAPTER
 
 function loadChapter() {
+  currentChapter = Number(chapterSelect.value);
+  currentPage = 0;
+  renderPage();
+}
 
-currentChapter = Number(chapterSelect.value);
-currentPage = 0;
 
-renderPage();
+// SHOW ERROR MESSAGE
 
+function showError(message) {
+  comicPage.style.display = "none";
+  imageError.style.display = "flex";
+
+  document.getElementById("errorMessage").textContent = message;
+
+  document.getElementById("pageCounter").textContent = "00 / 00";
+  document.getElementById("previousBtn").disabled = true;
+  document.getElementById("nextBtn").disabled = true;
+  document.getElementById("progress").style.width = "0%";
 }
 
 
 // DISPLAY PAGE
 
 function renderPage() {
+  const comic = comics[currentComic];
+  const chapter = comic?.chapters?.[currentChapter];
 
-const chapter = comics[currentComic].chapters[currentChapter];
+  if (!chapter || !chapter.pages || !chapter.pages.length) {
+    showError("No pages have been added to this chapter yet.");
+    updateURL();
+    return;
+  }
 
-if (!chapter || !chapter.pages.length) {
-comicPage.style.display = "none";
-imageError.style.display = "flex";
-document.getElementById("errorMessage").textContent =
-"No pages have been added to this chapter yet.";
-document.getElementById("pageCounter").textContent = "00 / 00";
-document.getElementById("previousBtn").disabled = true;
-document.getElementById("nextBtn").disabled = true;
-document.getElementById("progress").style.width = "0%";
-return;
-}
+  if (currentPage >= chapter.pages.length) {
+    currentPage = chapter.pages.length - 1;
+  }
 
-const totalPages = chapter.pages.length;
-const imagePath = chapter.pages[currentPage];
+  const totalPages = chapter.pages.length;
+  const imagePath = chapter.pages[currentPage];
 
-imageError.style.display = "none";
-comicPage.style.display = "block";
-comicPage.src = imagePath;
+  imageError.style.display = "none";
+  comicPage.style.display = "block";
+  comicPage.src = imagePath;
 
-document.getElementById("pageCounter").textContent =
-String(currentPage + 1).padStart(2, "0") +
-" / " +
-String(totalPages).padStart(2, "0");
+  document.getElementById("pageCounter").textContent =
+    String(currentPage + 1).padStart(2, "0") +
+    " / " +
+    String(totalPages).padStart(2, "0");
 
-document.getElementById("previousBtn").disabled =
-currentPage === 0;
+  document.getElementById("previousBtn").disabled =
+    currentPage === 0;
 
-document.getElementById("nextBtn").disabled =
-currentPage === totalPages - 1;
+  document.getElementById("nextBtn").disabled =
+    currentPage === totalPages - 1;
 
-document.getElementById("progress").style.width =
-((currentPage + 1) / totalPages * 100) + "%";
+  document.getElementById("progress").style.width =
+    ((currentPage + 1) / totalPages * 100) + "%";
 
-updateURL();
-
+  updateURL();
 }
 
 
 // IMAGE ERROR
 
 comicPage.addEventListener("error", function() {
+  const chapter = comics[currentComic]?.chapters?.[currentChapter];
+  const missingPath = chapter?.pages?.[currentPage] || "Unknown image";
 
-comicPage.style.display = "none";
-imageError.style.display = "flex";
-
-document.getElementById("errorMessage").textContent =
-"Missing image: " +
-comics[currentComic].chapters[currentChapter].pages[currentPage];
-
+  showError("Missing image: " + missingPath);
 });
 
 
 // NEXT AND PREVIOUS PAGE
 
 function changePage(direction) {
+  const chapter = comics[currentComic]?.chapters?.[currentChapter];
 
-const chapter = comics[currentComic].chapters[currentChapter];
+  if (!chapter || !chapter.pages) return;
 
-const newPage = currentPage + direction;
+  const newPage = currentPage + direction;
 
-if (newPage < 0 || newPage >= chapter.pages.length) {
-return;
-}
+  if (newPage < 0 || newPage >= chapter.pages.length) return;
 
-currentPage = newPage;
-renderPage();
-
+  currentPage = newPage;
+  renderPage();
 }
 
 
 // SELECT COMIC
 
 comicSelect.addEventListener("change", function() {
-loadComic(false);
+  loadComic(false);
 });
 
 
@@ -782,54 +645,48 @@ chapterSelect.addEventListener("change", loadChapter);
 // UPDATE URL
 
 function updateURL() {
+  if (!currentComic) return;
 
-const url = new URL(window.location.href);
+  const url = new URL(window.location.href);
 
-url.searchParams.set("comic", currentComic);
-url.searchParams.set("chapter", currentChapter + 1);
+  url.searchParams.set("comic", currentComic);
+  url.searchParams.set("chapter", currentChapter + 1);
 
-history.replaceState({}, "", url);
-
+  history.replaceState({}, "", url);
 }
 
 
 // RESTART CHAPTER
 
 function goToFirstPage() {
-currentPage = 0;
-renderPage();
+  currentPage = 0;
+  renderPage();
 }
 
 
 // FULLSCREEN
 
 function toggleFullscreen() {
-
-if (!document.fullscreenElement) {
-document.documentElement.requestFullscreen?.();
-} else {
-document.exitFullscreen?.();
-}
-
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.();
+  } else {
+    document.exitFullscreen?.();
+  }
 }
 
 document.addEventListener("fullscreenchange", function() {
-
-document.body.classList.toggle(
-"fullscreen-mode",
-Boolean(document.fullscreenElement)
-);
-
+  document.body.classList.toggle(
+    "fullscreen-mode",
+    Boolean(document.fullscreenElement)
+  );
 });
 
 
 // KEYBOARD CONTROLS
 
 document.addEventListener("keydown", function(event) {
-
-if (event.key === "ArrowRight") changePage(1);
-if (event.key === "ArrowLeft") changePage(-1);
-
+  if (event.key === "ArrowRight") changePage(1);
+  if (event.key === "ArrowLeft") changePage(-1);
 });
 
 
@@ -840,20 +697,16 @@ let touchStartX = 0;
 const comicStage = document.getElementById("comicStage");
 
 comicStage.addEventListener("touchstart", function(event) {
-
-touchStartX = event.changedTouches[0].screenX;
-
+  touchStartX = event.changedTouches[0].screenX;
 }, { passive: true });
 
 comicStage.addEventListener("touchend", function(event) {
+  const touchEndX = event.changedTouches[0].screenX;
+  const difference = touchStartX - touchEndX;
 
-const touchEndX = event.changedTouches[0].screenX;
-const difference = touchStartX - touchEndX;
+  if (Math.abs(difference) < 50) return;
 
-if (Math.abs(difference) < 50) return;
-
-changePage(difference > 0 ? 1 : -1);
-
+  changePage(difference > 0 ? 1 : -1);
 }, { passive: true });
 
 
@@ -864,4 +717,3 @@ initializeReader();
 
 </body>
 </html>
-
