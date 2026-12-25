@@ -22,11 +22,11 @@
 --border:#34394d;
 }
 
-• {
+  * {
 box-sizing:border-box;
 margin:0;
 padding:0;
-}
+  }
 
 body {
 background:var(--bg);
@@ -522,75 +522,73 @@ Each page must point to an actual image in your
 GitHub repository.
 */
 
+
 const comics = {
 
 "the-boy-who-could-hear-tomorrow": {
-
 title: "The Boy Who Could Hear Tomorrow",
-
 description: "A story of time, memories and the things we cannot change.",
 
 chapters: [
 
 {
 title: "Chapter 1",
-
 pages: [
 "comics/the-boy-who-could-hear-tomorrow/chapter-1/page-01.jpg",
 "comics/the-boy-who-could-hear-tomorrow/chapter-1/page-02.jpg",
 "comics/the-boy-who-could-hear-tomorrow/chapter-1/page-03.jpg",
-"comics/the-boy-who-could-hear-tomorrow/chapter-1/page-04.jpg"
-"comics/the-boy-who-could-hear-tomorrow/chapter-1/page-05.jpg"
-"comics/the-boy-who-could-hear-tomorrow/chapter-1/page-06.jpg"
-"comics/the-boy-who-could-hear-tomorrow/chapter-1/page-07.jpg"
-"comics/the-boy-who-could-hear-tomorrow/chapter-1/page-08.jpg"
-"comics/the-boy-who-could-hear-tomorrow/chapter-1/page-09.jpg"
-"comics/the-boy-who-could-hear-tomorrow/chapter-1/page-010.jpg"
-"comics/the-boy-who-could-hear-tomorrow/chapter-1/page-011.jpg"
+"comics/the-boy-who-could-hear-tomorrow/chapter-1/page-04.jpg",
+"comics/the-boy-who-could-hear-tomorrow/chapter-1/page-05.jpg",
+"comics/the-boy-who-could-hear-tomorrow/chapter-1/page-06.jpg",
+"comics/the-boy-who-could-hear-tomorrow/chapter-1/page-07.jpg",
+"comics/the-boy-who-could-hear-tomorrow/chapter-1/page-08.jpg",
+"comics/the-boy-who-could-hear-tomorrow/chapter-1/page-09.jpg",
+"comics/the-boy-who-could-hear-tomorrow/chapter-1/page-010.jpg",
+"comics/the-boy-who-could-hear-tomorrow/chapter-1/page-011.jpg",
 "comics/the-boy-who-could-hear-tomorrow/chapter-1/page-012.jpg"
-]
-
-}
-
+ ]
+},
 /*
-ADD MORE CHAPTERS HERE:
-
-,{
+{
 title: "Chapter 2",
 pages: [
-"comics/the-boy-who-could-hear-tomorrow/chapter-2/page-01.png",
-"comics/the-boy-who-could-hear-tomorrow/chapter-2/page-02.png"
-]
+"comics/the-boy-who-could-hear-tomorrow/chapter-2/page-01.jpg",
+"comics/the-boy-who-could-hear-tomorrow/chapter-2/page-02.jpg"
+ ]
 }
 
-*/
-
 ]
+},
 
-}
+/* ADD YOUR NEXT COMIC BELOW
 
-/*
-ADD ANOTHER COMIC HERE:
-
-,
 "another-comic": {
-title: "Your Other Comic",
-description: "Your comic description.",
+title: "Another Comic",
+description: "Write your comic description here.",
+
 chapters: [
 {
 title: "Chapter 1",
 pages: [
-"comics/another-comic/chapter-1/page-01.png"
-]
-}
-]
-}
+"comics/another-comic/chapter-1/page-01.jpg",
+"comics/another-comic/chapter-1/page-02.jpg"
+ ]
+},
 
-*/
+{
+title: "Chapter 2",
+pages: [
+"comics/another-comic/chapter-2/page-01.jpg"
+ ]
+}
+]
+}
 
 };
+*/
 
-/* READER STATE */
+
+// READER ELEMENTS
 
 const comicSelect = document.getElementById("comicSelect");
 const chapterSelect = document.getElementById("chapterSelect");
@@ -601,29 +599,27 @@ let currentComic = "";
 let currentChapter = 0;
 let currentPage = 0;
 
-/* URL PARAMETERS */
-
 const params = new URLSearchParams(window.location.search);
-
 const requestedComic = params.get("comic");
 const requestedChapter = Number(params.get("chapter")) || 1;
 
-/* INITIALIZE COMICS */
+
+// INITIALIZE
 
 function initializeReader() {
 
-Object.keys(comics).forEach(id => {
+const comicIDs = Object.keys(comics);
 
+comicSelect.innerHTML = "";
+
+comicIDs.forEach(id => {
 const option = document.createElement("option");
-
 option.value = id;
 option.textContent = comics[id].title;
-
 comicSelect.appendChild(option);
-
 });
 
-if (!Object.keys(comics).length) {
+if (!comicIDs.length) {
 document.getElementById("comicTitle").textContent =
 "No comics added yet";
 return;
@@ -632,22 +628,23 @@ return;
 currentComic =
 requestedComic && comics[requestedComic]
 ? requestedComic
-: Object.keys(comics)[0];
+: comicIDs[0];
 
 comicSelect.value = currentComic;
 
-loadComic();
-
+loadComic(true);
 }
 
-function loadComic() {
+
+// LOAD SELECTED COMIC
+
+function loadComic(useRequestedChapter = false) {
 
 currentComic = comicSelect.value;
 
 const comic = comics[currentComic];
 
 document.getElementById("comicTitle").textContent = comic.title;
-
 document.getElementById("comicDescription").textContent =
 comic.description;
 
@@ -656,7 +653,6 @@ chapterSelect.innerHTML = "";
 comic.chapters.forEach((chapter, index) => {
 
 const option = document.createElement("option");
-
 option.value = index;
 option.textContent = chapter.title;
 
@@ -664,18 +660,26 @@ chapterSelect.appendChild(option);
 
 });
 
-currentChapter = Math.min(
-Math.max(requestedChapter - 1, 0),
-comic.chapters.length - 1
-);
+if (!comic.chapters.length) {
+comicPage.style.display = "none";
+imageError.style.display = "flex";
+document.getElementById("errorMessage").textContent =
+"No chapters have been added to this comic yet.";
+document.getElementById("pageCounter").textContent = "00 / 00";
+return;
+}
+
+currentChapter = useRequestedChapter
+? Math.min(Math.max(requestedChapter - 1, 0), comic.chapters.length - 1)
+: 0;
 
 chapterSelect.value = currentChapter;
 
-currentPage = 0;
-
 loadChapter();
-
 }
+
+
+// LOAD SELECTED CHAPTER
 
 function loadChapter() {
 
@@ -686,23 +690,30 @@ renderPage();
 
 }
 
-/* DISPLAY COMIC PAGE */
+
+// DISPLAY PAGE
 
 function renderPage() {
 
 const chapter = comics[currentComic].chapters[currentChapter];
 
 if (!chapter || !chapter.pages.length) {
+comicPage.style.display = "none";
+imageError.style.display = "flex";
+document.getElementById("errorMessage").textContent =
+"No pages have been added to this chapter yet.";
+document.getElementById("pageCounter").textContent = "00 / 00";
+document.getElementById("previousBtn").disabled = true;
+document.getElementById("nextBtn").disabled = true;
+document.getElementById("progress").style.width = "0%";
 return;
 }
 
 const totalPages = chapter.pages.length;
-
 const imagePath = chapter.pages[currentPage];
 
-comicPage.style.display = "block";
 imageError.style.display = "none";
-
+comicPage.style.display = "block";
 comicPage.src = imagePath;
 
 document.getElementById("pageCounter").textContent =
@@ -723,18 +734,22 @@ updateURL();
 
 }
 
+
+// IMAGE ERROR
+
 comicPage.addEventListener("error", function() {
 
 comicPage.style.display = "none";
 imageError.style.display = "flex";
 
 document.getElementById("errorMessage").textContent =
-"Missing image: " + comics[currentComic]
-.chapters[currentChapter].pages[currentPage];
+"Missing image: " +
+comics[currentComic].chapters[currentChapter].pages[currentPage];
 
 });
 
-/* PAGE NAVIGATION */
+
+// NEXT AND PREVIOUS PAGE
 
 function changePage(direction) {
 
@@ -747,25 +762,24 @@ return;
 }
 
 currentPage = newPage;
-
 renderPage();
 
 }
 
-/* CHAPTER NAVIGATION */
+
+// SELECT COMIC
 
 comicSelect.addEventListener("change", function() {
-
-currentChapter = 0;
-currentPage = 0;
-
-loadComic();
-
+loadComic(false);
 });
+
+
+// SELECT CHAPTER
 
 chapterSelect.addEventListener("change", loadChapter);
 
-/* URL UPDATE */
+
+// UPDATE URL
 
 function updateURL() {
 
@@ -778,29 +792,23 @@ history.replaceState({}, "", url);
 
 }
 
-/* RESTART */
+
+// RESTART CHAPTER
 
 function goToFirstPage() {
-
 currentPage = 0;
 renderPage();
-
 }
 
-/* FULLSCREEN */
+
+// FULLSCREEN
 
 function toggleFullscreen() {
 
 if (!document.fullscreenElement) {
-
 document.documentElement.requestFullscreen?.();
-
-document.body.classList.add("fullscreen-mode");
-
 } else {
-
 document.exitFullscreen?.();
-
 }
 
 }
@@ -814,24 +822,20 @@ Boolean(document.fullscreenElement)
 
 });
 
-/* KEYBOARD CONTROLS */
+
+// KEYBOARD CONTROLS
 
 document.addEventListener("keydown", function(event) {
 
-if (event.key === "ArrowRight") {
-changePage(1);
-}
-
-if (event.key === "ArrowLeft") {
-changePage(-1);
-}
+if (event.key === "ArrowRight") changePage(1);
+if (event.key === "ArrowLeft") changePage(-1);
 
 });
 
-/* MOBILE SWIPE CONTROLS */
+
+// MOBILE SWIPE
 
 let touchStartX = 0;
-let touchEndX = 0;
 
 const comicStage = document.getElementById("comicStage");
 
@@ -839,30 +843,23 @@ comicStage.addEventListener("touchstart", function(event) {
 
 touchStartX = event.changedTouches[0].screenX;
 
-}, {passive:true});
+}, { passive: true });
 
 comicStage.addEventListener("touchend", function(event) {
 
-touchEndX = event.changedTouches[0].screenX;
-
+const touchEndX = event.changedTouches[0].screenX;
 const difference = touchStartX - touchEndX;
 
-if (Math.abs(difference) < 50) {
-return;
-}
+if (Math.abs(difference) < 50) return;
 
-if (difference > 0) {
-changePage(1);
-} else {
-changePage(-1);
-}
+changePage(difference > 0 ? 1 : -1);
 
-}, {passive:true});
+}, { passive: true });
 
-/* START */
+
+// START READER
 
 initializeReader();
-
 </script>
 
 </body>
