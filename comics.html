@@ -25,6 +25,7 @@
 
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
+
 body{
 font-family:'DM Sans',sans-serif;
 background:var(--bg);
@@ -57,6 +58,7 @@ font-size:1.7rem;
 font-weight:800;
 letter-spacing:-1px
 }
+
 .logo span{color:var(--light)}
 
 nav .links{
@@ -66,6 +68,7 @@ color:#c3c7d5;
 font-weight:700;
 font-size:.9rem
 }
+
 nav .links a:hover{color:var(--light)}
 
 .hero{
@@ -108,8 +111,11 @@ background:var(--purple);
 padding:10px 17px;
 border-radius:10px;
 font-weight:800;
-transition:.2s
+transition:.2s;
+border:0;
+cursor:pointer
 }
+
 .btn:hover{background:#956fff;transform:translateY(-2px)}
 
 .btn.secondary{
@@ -132,6 +138,7 @@ border-radius:18px;
 overflow:hidden;
 transition:.25s
 }
+
 .card:hover{
 transform:translateY(-5px);
 border-color:#8055ed80
@@ -145,7 +152,15 @@ text-align:center;
 background:
 radial-gradient(circle at 50% 40%,#8055ed55,transparent 60%),
 linear-gradient(145deg,#49316e,#20283e);
-font-size:4rem
+font-size:4rem;
+overflow:hidden
+}
+
+.visual img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block
 }
 
 .visual strong{
@@ -158,6 +173,22 @@ padding:0 15px
 .content{padding:18px}
 .content h2{font-size:1.1rem;margin:5px 0}
 .content p{font-size:.9rem;color:var(--muted);margin-bottom:16px}
+
+.meta{
+font-size:.78rem;
+color:var(--light);
+margin:0 0 15px
+}
+
+.empty-state{
+grid-column:1/-1;
+padding:35px;
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:16px;
+color:var(--muted);
+text-align:center
+}
 
 footer{
 border-top:1px solid var(--border);
@@ -220,42 +251,10 @@ Step into another world, one page at a time.
 
 <h2 class="section-title">Explore the Collection</h2>
 
-<div class="grid">
-
-<!-- COMIC 1 -->
-
-<article class="card">
-
-<div class="visual">
-<div>
-📖
-<strong>The Boy Who Could Hear Tomorrow</strong>
-</div>
+<div class="grid" id="comicGrid">
+<div class="empty-state">Loading comics...</div>
 </div>
 
-<div class="content">
-
-<span class="kind">COMIC SERIES</span>
-
-<h2>The Boy Who Could Hear Tomorrow</h2>
-
-<p>
-What if you could hear tomorrow before it happened?
-A story of strange abilities, forgotten timelines,
-and a connection that refuses to disappear.
-</p>
-
-<a class="btn"
-href="comic-reader.html?comic=the-boy-who-could-hear-tomorrow">
-Read Comic →
-</a>
-
-</div>
-</article>
-
-<!-- ADD YOUR NEXT COMIC CARD BELOW THIS LINE -->
-
-</div>
 </main>
 
 <footer>
@@ -265,6 +264,100 @@ Read Comic →
 <p>© 2026 utuma-ka-nokuthula. All Rights Reserved.</p>
 </div>
 </footer>
+
+<script src="comics-data.js"></script>
+
+<script>
+const comicGrid = document.getElementById("comicGrid");
+
+function createComicCard(id, comic) {
+  const card = document.createElement("article");
+  card.className = "card";
+
+  const visual = document.createElement("div");
+  visual.className = "visual";
+
+  if (comic.cover) {
+    const cover = document.createElement("img");
+    cover.src = comic.cover;
+    cover.alt = comic.title + " cover";
+
+    cover.addEventListener("error", () => {
+      visual.innerHTML = "";
+      const fallback = document.createElement("div");
+      fallback.innerHTML = "📖";
+      const title = document.createElement("strong");
+      title.textContent = comic.title;
+      fallback.appendChild(title);
+      visual.appendChild(fallback);
+    });
+
+    visual.appendChild(cover);
+  } else {
+    const fallback = document.createElement("div");
+    fallback.innerHTML = "📖";
+
+    const title = document.createElement("strong");
+    title.textContent = comic.title;
+
+    fallback.appendChild(title);
+    visual.appendChild(fallback);
+  }
+
+  const content = document.createElement("div");
+  content.className = "content";
+
+  const kind = document.createElement("span");
+  kind.className = "kind";
+  kind.textContent = "COMIC SERIES";
+
+  const heading = document.createElement("h2");
+  heading.textContent = comic.title;
+
+  const description = document.createElement("p");
+  description.textContent = comic.description || "An illustrated story from the UTUMA universe.";
+
+  const chapters = Array.isArray(comic.chapters) ? comic.chapters : [];
+  const pageCount = chapters.reduce((total, chapter) => {
+    return total + (Array.isArray(chapter.pages) ? chapter.pages.length : 0);
+  }, 0);
+
+  const meta = document.createElement("div");
+  meta.className = "meta";
+  meta.textContent =
+    chapters.length + (chapters.length === 1 ? " Chapter" : " Chapters") +
+    " · " +
+    pageCount + (pageCount === 1 ? " Page" : " Pages");
+
+  const link = document.createElement("a");
+  link.className = "btn";
+  link.href = "comic-reader.html?comic=" + encodeURIComponent(id);
+  link.textContent = "Read Comic →";
+
+  content.append(kind, heading, description, meta, link);
+  card.append(visual, content);
+
+  return card;
+}
+
+function displayComics() {
+  comicGrid.innerHTML = "";
+
+  if (!window.comics || Object.keys(window.comics).length === 0) {
+    const message = document.createElement("div");
+    message.className = "empty-state";
+    message.textContent = "No comics have been added yet. Check back soon.";
+    comicGrid.appendChild(message);
+    return;
+  }
+
+  Object.entries(window.comics).forEach(([id, comic]) => {
+    comicGrid.appendChild(createComicCard(id, comic));
+  });
+}
+
+displayComics();
+</script>
 
 </body>
 </html>
