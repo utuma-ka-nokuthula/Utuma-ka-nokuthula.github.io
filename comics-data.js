@@ -20,19 +20,19 @@ window.comics = {
       {
         title: "Chapter 1",
         pages: [
-          "comics/the-boy-who-could-hear-tomorrow/chapter-1/page-01.jpg",
-          "comics/the-boy-who-could-hear-tomorrow/chapter-1/page-02.jpg",
-          "comics/the-boy-who-could-hear-tomorrow/chapter-1/page-03.jpg",
-          "comics/the-boy-who-could-hear-tomorrow/chapter-1/page-04.jpg",
-          "comics/the-boy-who-could-hear-tomorrow/chapter-1/page-05.jpg",
-          "comics/the-boy-who-could-hear-tomorrow/chapter-1/page-06.jpg",
-          "comics/the-boy-who-could-hear-tomorrow/chapter-1/page-07.jpg",
-          "comics/the-boy-who-could-hear-tomorrow/chapter-1/page-08.jpg",
-          "comics/the-boy-who-could-hear-tomorrow/chapter-1/page-09.jpg",
-          "comics/the-boy-who-could-hear-tomorrow/chapter-1/page-010.jpg",
-          "comics/the-boy-who-could-hear-tomorrow/chapter-1/page-011.jpg",
-          "comics/the-boy-who-could-hear-tomorrow/chapter-1/page-012.jpg"
-        ]
+  "page-01.jpg",
+  "page-02.jpg",
+  "page-03.jpg",
+  "page-04.jpg",
+  "page-05.jpg",
+  "page-06.jpg",
+  "page-07.jpg",
+  "page-08.jpg",
+  "page-09.jpg",
+  "page-010.jpg",
+  "page-011.jpg",
+  "page-012.jpg"
+]
       },
 
     /*  {
