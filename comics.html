@@ -184,7 +184,20 @@
     </div>
   </footer>
 
-  <script src="comics-data.js"></script>
+  <script>
+window.comics = {
+"the-boy-who-could-hear-tomorrow": {
+title: "The Boy Who Could Hear Tomorrow",
+description: "A story of time, memories and the things we cannot change.",
+cover: "cover.jpg",
+chapters: [
+{ title: "Chapter 1", pages: ["page-01.jpg", "page-12.jpg"] },
+{ title: "Chapter 2", pages: ["page-001.jpg", "page-002.jpg"] }
+]
+}
+};
+</script>
+
   <script>
     const comicGrid = document.getElementById("comicGrid");
 
